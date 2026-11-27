@@ -12,3 +12,8 @@ export interface PlayersSummaryResponse {
     previousValue: number;
   };
 }
+
+export interface PlayerTrendPoint {
+  date: string;
+  value: number;
+}

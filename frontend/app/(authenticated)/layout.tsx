@@ -1,10 +1,7 @@
-import type { ReactNode } from "react";
-import { AppSidebar } from "@/components/app-sidebar";
-import {  AppHeader } from "@/components/app-header";
-import {
-  SidebarProvider,
-  SidebarInset,
-} from "@/components/ui/sidebar";
+import type { ReactNode } from 'react';
+import { AppSidebar } from '@/components/app-sidebar';
+import { AppHeader } from '@/components/app-header';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 
 export default function AuthenticatedLayout({
   children,
@@ -12,20 +9,17 @@ export default function AuthenticatedLayout({
   children: ReactNode;
 }) {
   return (
-
-  <SidebarProvider>
+    <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-      <div className="flex flex-1 flex-col">
-      <AppHeader />
+        <div className="flex flex-1 flex-col">
+          <AppHeader />
 
-        <main className="flex-1 p-6">
-          {children}
-        </main>
-      </div>
-
-  </SidebarInset>
-   </SidebarProvider>
-
+          <main className="min-h-screen flex-1 p-6 bg-slate-900">
+            {children}
+          </main>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
