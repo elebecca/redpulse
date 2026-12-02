@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { FilterRequestDto } from '../common/dto/filter-request.dto.js';
 
 @Injectable()
 export class PlayersService {
@@ -14,10 +15,11 @@ export class PlayersService {
     };
   }
 
-  async getActivePlayers(startDate: Date, endDate: Date) {
+  async getActivePlayers(startDate: Date, endDate: Date, marketId?: string) {
     return this.prisma.players.count({
       where: {
         is_test: false,
+        market_id: marketId ? BigInt(marketId) : undefined,
         bets: {
           some: {
             status: 'settled',
@@ -32,10 +34,11 @@ export class PlayersService {
     });
   }
 
-  async getRegistrations(startDate: Date, endDate: Date) {
+  async getRegistrations(startDate: Date, endDate: Date, marketId?: string) {
     return this.prisma.players.count({
       where: {
         is_test: false,
+        market_id: marketId ? BigInt(marketId) : undefined,
         registration_at: {
           gte: startDate,
           lt: endDate,
@@ -44,10 +47,15 @@ export class PlayersService {
     });
   }
 
-  async getFirstTimeDepositors(startDate: Date, endDate: Date) {
+  async getFirstTimeDepositors(
+    startDate: Date,
+    endDate: Date,
+    marketId?: string,
+  ) {
     return this.prisma.players.count({
       where: {
         is_test: false,
+        market_id: marketId ? BigInt(marketId) : undefined,
         first_deposit_at: {
           gte: startDate,
           lt: endDate,
@@ -112,12 +120,18 @@ export class PlayersService {
 
     return result;
   }
-  async getSummary() {
-    const endDate = new Date();
+  async getSummary(filters: FilterRequestDto) {
+    const endDate = filters.endDate ? new Date(filters.endDate) : new Date();
+
     endDate.setHours(0, 0, 0, 0);
 
-    const startDate = new Date(endDate);
-    startDate.setDate(startDate.getDate() - 60);
+    const startDate = filters.startDate
+      ? new Date(filters.startDate)
+      : new Date(endDate);
+
+    if (!filters.startDate) {
+      startDate.setDate(startDate.getDate() - 60);
+    }
 
     const { previousStartDate, previousEndDate } = this.getPreviousPeriod(
       startDate,

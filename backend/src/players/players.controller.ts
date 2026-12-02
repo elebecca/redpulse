@@ -1,13 +1,14 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { PlayersService } from './players.service.js';
+import { FilterRequestDto } from '../common/dto/filter-request.dto.js';
 
 @Controller('players')
 export class PlayersController {
   constructor(private readonly playersService: PlayersService) {}
 
   @Get('summary')
-  getSummary() {
-    return this.playersService.getSummary();
+  getSummary(@Query() filters: FilterRequestDto) {
+    return this.playersService.getSummary(filters);
   }
 
   @Get('trend')
