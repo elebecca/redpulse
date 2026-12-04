@@ -143,25 +143,33 @@ export class PlayersService {
       endDate,
       filters.marketId,
     );
-    const registrations = await this.getRegistrations(startDate, endDate);
+    const registrations = await this.getRegistrations(
+      startDate,
+      endDate,
+      filters.marketId,
+    );
     const firstTimeDepositors = await this.getFirstTimeDepositors(
       startDate,
       endDate,
+      filters.marketId,
     );
 
     const previousActivePlayers = await this.getActivePlayers(
       previousStartDate,
       previousEndDate,
+      filters.marketId,
     );
 
     const previousRegistrations = await this.getRegistrations(
       previousStartDate,
       previousEndDate,
+      filters.marketId,
     );
 
     const previousFirstTimeDepositors = await this.getFirstTimeDepositors(
       previousStartDate,
       previousEndDate,
+      filters.marketId,
     );
 
     return {
