@@ -6,7 +6,7 @@ export class FiltersService {
   constructor(private readonly prisma: PrismaService) {}
 
   async getMarkets() {
-    return this.prisma.markets.findMany({
+    const markets = await this.prisma.markets.findMany({
       select: {
         id: true,
         name: true,
@@ -15,5 +15,10 @@ export class FiltersService {
         name: 'asc',
       },
     });
+
+    return markets.map((market) => ({
+      id: market.id.toString(),
+      name: market.name,
+    }));
   }
 }
