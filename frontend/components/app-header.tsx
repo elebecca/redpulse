@@ -11,12 +11,14 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 import { DateRangePicker } from './date-range-picker';
+import { MarketSelector } from './market-selector';
 import { signOut } from 'next-auth/react';
 
 export function AppHeader() {
   return (
     <header className="flex h-16 items-center border-b border-white/10 bg-[#0B1726] px-6 text-white">
       <div className="ml-auto flex items-center gap-3">
+        <MarketSelector />
         <DateRangePicker />
 
         <DropdownMenu>
